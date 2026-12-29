@@ -1,9 +1,9 @@
 {
-  "name": "paneprint-local",
-  "interface": { "displayName": "Paneprint" },
+  "name": "logorhythm-local",
+  "interface": { "displayName": "logorhythm" },
   "plugins": [{
-    "name": "paneprint",
-    "source": { "source": "local", "path": "./plugins/paneprint" },
+    "name": "logorhythm",
+    "source": { "source": "local", "path": "./plugins/logorhythm" },
     "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
     "category": "Productivity"
   }]

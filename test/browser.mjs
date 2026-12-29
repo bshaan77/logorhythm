@@ -1,4 +1,5 @@
 // Optional offline check against an installed Chrome.
+import { palette, mark, name, tagline } from '../dist/brand.js'
 import { chromium } from 'playwright-core'
 import { execFileSync } from 'node:child_process'
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -8,7 +9,7 @@ import { tmpdir } from 'node:os'
 import assert from 'node:assert/strict'
 
 const browser = await chromium.launch({ channel: 'chrome' })
-const dir = mkdtempSync(join(tmpdir(), 'paneprint-browser-'))
+const dir = mkdtempSync(join(tmpdir(), 'logorhythm-browser-'))
 try {
   const page = await browser.newPage({ viewport: { width: 1150, height: 920 } })
   page.setDefaultTimeout(3000)
@@ -26,9 +27,18 @@ try {
     writeFileSync(path, execFileSync(process.execPath, ['dist/cli.js', '--html', name], { input }))
     await page.goto(pathToFileURL(path).href)
   }
-  if (process.env.PANEPRINT_DEMO_PATH)
-    await page.goto(pathToFileURL(process.env.PANEPRINT_DEMO_PATH).href)
+  if (process.env.LOGORHYTHM_DEMO_PATH)
+    await page.goto(pathToFileURL(process.env.LOGORHYTHM_DEMO_PATH).href)
   else await preview('demo')
+  assert.equal(await page.locator('h1').innerText(), name)
+  assert.equal(await page.locator('header p').innerText(), tagline)
+  const heights = await page
+    .locator('.wave i')
+    .evaluateAll((bars) => bars.map((b) => b.getBoundingClientRect().height))
+  assert.deepEqual(
+    heights.map((h) => Math.round((h * 8) / Math.max(...heights))),
+    [...mark].map((c) => c.charCodeAt(0) - 0x2580),
+  )
   const active = page.locator('main:visible')
   const frame = active.frameLocator('iframe')
   const svg = frame.locator('svg')
@@ -46,7 +56,7 @@ try {
   for (let attempt = 0; attempt < 5 && !painted; attempt++) {
     png = await page.screenshot()
     painted = await reader.evaluate(
-      async ({ data, box }) => {
+      async ({ data, box, tint }) => {
         const image = new Image()
         image.src = 'data:image/png;base64,' + data
         await image.decode()
@@ -56,12 +66,20 @@ try {
         const ctx = canvas.getContext('2d')
         ctx.drawImage(image, 0, 0)
         const pixels = ctx.getImageData(box.x, box.y, box.width, box.height).data
-        let mint = 0
+        let fill = 0
         for (let i = 0; i < pixels.length; i += 4)
-          if (pixels[i] === 227 && pixels[i + 1] === 246 && pixels[i + 2] === 239) mint++
-        return mint > 3000
+          if (pixels[i] === tint[0] && pixels[i + 1] === tint[1] && pixels[i + 2] === tint[2])
+            fill++
+        return fill > 3000
       },
-      { data: png.toString('base64'), box: bounds },
+      {
+        data: png.toString('base64'),
+        box: bounds,
+        tint: palette.tint
+          .slice(1)
+          .match(/../g)
+          .map((v) => parseInt(v, 16)),
+      },
     )
   }
   await reader.close()

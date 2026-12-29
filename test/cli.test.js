@@ -76,7 +76,7 @@ test('reject cycles, unknown children, actions and invalid percentages', () => {
     cli([], JSON.stringify({ root: 'a', elements: { a: node } }), false)
 })
 test('paths, media, non-files, limits and input errors', (t) => {
-  const dir = mkdtempSync(join(tmpdir(), 'paneprint test '))
+  const dir = mkdtempSync(join(tmpdir(), 'logorhythm test '))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   const file = join(dir, 'a $(exit 1).md')
   writeFileSync(file, '# Test')
@@ -97,7 +97,7 @@ test('paths, media, non-files, limits and input errors', (t) => {
   for (const ext of ['mp4', 'mp3', 'wav']) assert.match(cli(['clip.' + ext]), /--open/)
 })
 test('both plugins ship the same scoped, input-independent startup hook and implicit skill', () => {
-  const read = (file) => readFileSync('plugins/paneprint/' + file, 'utf8')
+  const read = (file) => readFileSync('plugins/logorhythm/' + file, 'utf8')
   assert.deepEqual(JSON.parse(read('plugin.json')), JSON.parse(read('.claude-plugin/plugin.json')))
   const hooks = JSON.parse(read('hooks/hooks.json')).hooks
   assert.deepEqual(Object.keys(hooks), ['SessionStart'])
@@ -123,7 +123,7 @@ test('single-line Mermaid with compact and labeled arrows', () => {
 })
 test('only explicit launches pass a single absolute path, snapshot stays private', async (t) => {
   const { statSync, readdirSync } = await import('node:fs')
-  const dir = mkdtempSync(join(tmpdir(), 'paneprint launch '))
+  const dir = mkdtempSync(join(tmpdir(), 'logorhythm launch '))
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   const launch = (...args) => {
     const output = execFileSync(
@@ -142,7 +142,7 @@ test('only explicit launches pass a single absolute path, snapshot stays private
     assert.equal(launch('--open', '--', file), file)
   }
   const snapshot = launch('demo', '--browser')
-  assert.ok(snapshot.startsWith(dir + '/paneprint-'))
+  assert.ok(snapshot.startsWith(dir + '/logorhythm-'))
   assert.equal(statSync(snapshot).mode & 0o777, 0o600)
   assert.match(readFileSync(snapshot, 'utf8'), /Pacific light/)
   assert.equal(readdirSync(dir).length, 3)

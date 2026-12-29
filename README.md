@@ -1,28 +1,36 @@
-# Paneprint
+# ▁▃▆█▅▂ logorhythm
+
+**Give your terminal a visual language.**
 
 Preview diagrams, Markdown, structured cards and HTML in the terminal you already use. Pipe in a snippet, point at a file, or ask Codex CLI or Claude Code for a visual. The same input can open side by side with a rich preview in a separate browser tab.
 
-![Paneprint demo showing a terminal flowchart beside the same decision tree rendered as SVG](docs/demo.png)
+![logorhythm demo showing a terminal flowchart beside the same decision tree rendered as SVG](docs/demo.png)
 
 ## Install on macOS
 
-Use Node.js 22.18 or newer, npm and Git. Have the agent CLIs you want on your PATH. Paneprint also works standalone. No account, model, API key or server is needed for the renderer.
+Use Node.js 22.18 or newer, npm and Git. Have the agent CLIs you want on your PATH. logorhythm also works standalone. No account, model, API key or server is needed for the renderer.
 
 ```sh
-git clone https://github.com/bshaan77/paneprint.git
-cd paneprint
+git clone https://github.com/bshaan77/logorhythm.git
+cd logorhythm
 node scripts/setup.mjs install
-paneprint demo
+logorhythm demo
 ```
 
-The [installer](scripts/setup.mjs) builds a private copy under `~/.local/share/paneprint`, links `~/.local/bin/paneprint` and registers `paneprint@paneprint-local` for each detected CLI using its own user-level plugin commands. It refuses to replace an existing install. If your PATH lacks `~/.local/bin`, use `"$HOME/.local/bin/paneprint" demo`. No shell startup files, project instructions, permission rules or hook trust settings are edited. The local marketplace manifests point to the same plugin. Nothing needs to be published to a registry.
+The [installer](scripts/setup.mjs) builds a private copy under `~/.local/share/logorhythm`, links `~/.local/bin/logorhythm` and registers `logorhythm@logorhythm-local` for each detected CLI using its own user-level plugin commands. It refuses to replace an existing install. If your PATH lacks `~/.local/bin`, use `"$HOME/.local/bin/logorhythm" demo`. No shell startup files, project instructions, permission rules or hook trust settings are edited. The local marketplace manifests point to the same plugin. Nothing needs to be published to a registry.
+
+### Short command and migration
+
+Use `lr` anywhere you see `logorhythm`. The installer also offers `paneprint` for older scripts. It skips occupied aliases and refuses a conflicting primary command. These are links to the same program. No shell alias is needed.
+
+Upgrading from the original paneprint installer? Use the same install command. Keep both hosts available. The installer builds first, retires the old user plugins through their CLIs and registers the new ones. It replaces only the verified legacy command link. The old private copy remains inactive under `~/.local/share/paneprint` for recovery. You can remove it separately with `node "$HOME/.local/share/paneprint/scripts/setup.mjs" uninstall` after checking that directory contains nothing you want to keep. The renamed Codex hook has its own trust review.
 
 ### Default previews in new sessions
 
-Restart each CLI. Ask **“Show a flowchart of capture, review and print”** or **“Preview examples/field-notes.md”**. The [implicit skill](plugins/paneprint/skills/default-visual-preview/SKILL.md) asks the agent to run Paneprint and include the actual terminal result in a visible text block, even when tools are collapsed. It leaves ordinary prose and requests for source alone. The [SessionStart hook](plugins/paneprint/hooks/hooks.json) prints a short, fixed preference. It reads no prompts, files or transcripts.
+Restart each CLI. Ask **“Show a flowchart of capture, review and print”** or **“Preview examples/field-notes.md”**. The [implicit skill](plugins/logorhythm/skills/default-visual-preview/SKILL.md) asks the agent to run logorhythm and include the actual terminal result in a visible text block, even when tools are collapsed. It leaves ordinary prose and requests for source alone. The [SessionStart hook](plugins/logorhythm/hooks/hooks.json) prints a short, fixed preference. It reads no prompts, files or transcripts.
 
-- **Claude Code** loads the skill and startup preference in normal new sessions. Check with `claude plugin details paneprint@paneprint-local`. For explicit use, try `/paneprint:default-visual-preview examples/pipeline.mmd`.
-- **Codex CLI** discovers the implicit skill immediately. **One-time review for the startup preference** — open `/hooks` → **SessionStart** → **Paneprint**. Inspect the static `printf` command and press **t** to trust that hook if you approve. Start a fresh session. Until then Codex skips the reminder. Changed hooks can require review again. Check with `codex plugin list --marketplace paneprint-local`. The skill picker lists `paneprint:default-visual-preview`.
+- **Claude Code** loads the skill and startup preference in normal new sessions. Check with `claude plugin details logorhythm@logorhythm-local`. For explicit use, try `/logorhythm:default-visual-preview examples/pipeline.mmd`.
+- **Codex CLI** discovers the implicit skill immediately. **One-time review for the startup preference** — open `/hooks` → **SessionStart** → **logorhythm**. Inspect the static `printf` command and press **t** to trust that hook if you approve. Start a fresh session. Until then Codex skips the reminder. Changed hooks can require review again. Check with `codex plugin list --marketplace logorhythm-local`. The skill picker lists `logorhythm:default-visual-preview`.
 
 This is a preference the host model can follow. It cannot force invocation, change host UI, intercept every reply or bypass tool permission prompts. Restricted modes and host policies can suppress plugins. For deterministic output, run the CLI directly. Normal agent usage still follows your host's data and billing policies, including any snippets or tool results sent to its model.
 
@@ -31,16 +39,16 @@ Tested with Codex CLI 0.179.0 and Claude Code 2.1.311. See [Codex plugins](https
 ## Try it
 
 ```sh
-paneprint demo --browser
-paneprint examples/field-notes.md
-paneprint examples/contact-sheet.json
-paneprint examples/invitation.html --browser
-printf 'graph LR; Draft-->Review; Review-->Print\n' | paneprint
-cat examples/pipeline.mmd | paneprint --format mermaid -
-paneprint --svg examples/pipeline.mmd > diagram.svg
-paneprint --html examples/field-notes.md > notes.html
-paneprint --open "movie.mp4"
-paneprint --open "voice memo.m4a"
+lr demo --browser
+lr examples/field-notes.md
+logorhythm examples/contact-sheet.json
+logorhythm examples/invitation.html --browser
+printf 'graph LR; Draft-->Review; Review-->Print\n' | logorhythm
+cat examples/pipeline.mmd | logorhythm --format mermaid -
+logorhythm --svg examples/pipeline.mmd > diagram.svg
+logorhythm --html examples/field-notes.md > notes.html
+logorhythm --open "movie.mp4"
+logorhythm --open "voice memo.m4a"
 ```
 
 - Use one file or UTF-8 stdin. `--format markdown|mermaid|json-render|html` overrides extension and content detection. Quote filenames and use `--` before a leading dash. Use `./demo` or `./-` for literal filenames.
@@ -64,26 +72,30 @@ paneprint --open "voice memo.m4a"
 | Metric | label, value (number or string) |
 | Progress | label, value (number from 0 to 100) |
 
-Text input is capped at 512 KiB. Each Mermaid diagram is limited to 16 KiB and 200 lines. Rendering runs in a worker with an eight-second timeout. Paneprint rejects final symlinks and nonregular file arguments and removes terminal controls and directional overrides. It only reads the selected input and bundled resources. Use the CLI directly for local-only previews of sensitive material.
+Text input is capped at 512 KiB. Each Mermaid diagram is limited to 16 KiB and 200 lines. Rendering runs in a worker with an eight-second timeout. logorhythm rejects final symlinks and nonregular file arguments and removes terminal controls and directional overrides. It only reads the selected input and bundled resources. Use the CLI directly for local-only previews of sensitive material.
 
 ## Disable, uninstall or upgrade
 
 To keep the standalone command, disable the Claude plugin or remove the Codex plugin. Restart affected sessions.
 
 ```sh
-claude plugin disable paneprint@paneprint-local --scope user
-codex plugin remove paneprint@paneprint-local
+claude plugin disable logorhythm@logorhythm-local --scope user
+codex plugin remove logorhythm@logorhythm-local
 ```
 
-To restore them, use `claude plugin enable paneprint@paneprint-local --scope user` and `codex plugin add paneprint@paneprint-local`. You can also disable just the Codex startup reminder in `/hooks`.
+To restore them, use `claude plugin enable logorhythm@logorhythm-local --scope user` and `codex plugin add logorhythm@logorhythm-local`. You can also disable just the Codex startup reminder in `/hooks`.
 
-For full removal, run the following with the original CLIs available. It removes the user registrations, dedicated local marketplaces, command symlink and installed directory. Keep your own files outside that directory. Separately delete any exported or temporary previews.
+For full removal, run the following with the original CLIs available. It removes the user registrations, dedicated local marketplaces, owned command links and installed directory. Keep your own files outside that directory. Separately delete any exported or temporary previews.
 
 ```sh
-node "$HOME/.local/share/paneprint/scripts/setup.mjs" uninstall
+node "$HOME/.local/share/logorhythm/scripts/setup.mjs" uninstall
 ```
 
 To upgrade, uninstall, update the checkout and rerun the installer. For an interrupted installation, run `node scripts/setup.mjs uninstall` from the checkout first.
+
+## Design
+
+Read [DESIGN.md](DESIGN.md) before changing the interface. It contains the waveform geometry, typography, color roles, component rules and a reusable prompt. [Shared tokens](src/brand.ts) drive the browser, SVG and terminal. Use `node test/browser.mjs --screenshot` after building to regenerate the demo image.
 
 ## Development
 

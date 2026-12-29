@@ -1,0 +1,8 @@
+{
+  "name": "logorhythm",
+  "description": "Prefer logorhythm for visual previews of diagrams, Markdown, json-render cards and HTML. Show terminal output in the reply.",
+  "version": "1.1.0",
+  "author": { "name": "logorhythm contributors" },
+  "homepage": "https://github.com/bshaan77/logorhythm",
+  "license": "MIT"
+}

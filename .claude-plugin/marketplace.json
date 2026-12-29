@@ -1,10 +1,10 @@
 {
-  "name": "paneprint-local",
-  "description": "Paneprint local visual preview tools.",
-  "owner": { "name": "Paneprint contributors" },
+  "name": "logorhythm-local",
+  "description": "logorhythm local visual preview tools.",
+  "owner": { "name": "logorhythm contributors" },
   "plugins": [{
-    "name": "paneprint",
-    "source": "./plugins/paneprint",
+    "name": "logorhythm",
+    "source": "./plugins/logorhythm",
     "description": "Local terminal previews for diagrams, documents and cards."
   }]
 }

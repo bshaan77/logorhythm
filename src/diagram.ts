@@ -2,21 +2,23 @@ import { Parser } from 'htmlparser2'
 import { renderMermaidASCII, renderMermaidSVG } from 'beautiful-mermaid'
 import { clean, escape } from './common.js'
 
+import { palette as p } from './brand.js'
+
 const colors: Record<string, string> = {
-  bg: '#ffffff',
-  fg: '#172d31',
-  _arrow: '#00786a',
-  _line: '#397369',
-  '_node-fill': '#e3f6ef',
-  '_node-stroke': '#207567',
-  _text: '#172d31',
-  '_text-sec': '#264944',
-  '_text-muted': '#42605c',
-  '_text-faint': '#657774',
-  '_group-fill': '#ffffff',
-  '_group-hdr': '#f0f5f4',
-  '_inner-stroke': '#b9d7ce',
-  '_key-badge': '#cdeae3',
+  bg: p.paper,
+  fg: p.ink,
+  _arrow: p.primary,
+  _line: p.muted,
+  '_node-fill': p.tint,
+  '_node-stroke': p.primary,
+  _text: p.ink,
+  '_text-sec': p.ink,
+  '_text-muted': p.muted,
+  '_text-faint': p.muted,
+  '_group-fill': p.paper,
+  '_group-hdr': p.canvas,
+  '_inner-stroke': p.line,
+  '_key-badge': p.tint,
 }
 
 // Rebuild the geometry, discarding embedded CSS, external fonts, event

@@ -1,14 +1,16 @@
 {
-  "name": "paneprint",
-  "version": "1.0.0",
+  "name": "logorhythm",
+  "version": "1.1.0",
   "private": true,
-  "description": "Local terminal and browser previews for CLI sessions",
+  "description": "Give your terminal a visual language. Local previews for Codex CLI and Claude Code.",
   "type": "module",
   "license": "MIT",
   "engines": {
     "node": ">=22.18"
   },
   "bin": {
+    "logorhythm": "dist/cli.js",
+    "lr": "dist/cli.js",
     "paneprint": "dist/cli.js"
   },
   "scripts": {

@@ -10,7 +10,16 @@ const output =
     ? views[0].rich
     : mode === 'terminal'
       ? views
-          .map((v) => (views.length > 1 ? '── ' + v.name + ' ──\n\n' : '') + v.terminal)
+          .map((view, index) => {
+            if (views.length === 1) return view.terminal
+            const format = {
+              mermaid: 'Mermaid',
+              markdown: 'Markdown',
+              html: 'HTML',
+              'json-render': 'json-render',
+            }[view.format]
+            return `0${index + 1}  ${format}  /  ${view.name}\n\n${view.terminal}`
+          })
           .join('\n\n')
       : page(views)
 parentPort!.postMessage(output)
