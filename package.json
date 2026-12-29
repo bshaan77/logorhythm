@@ -1,0 +1,32 @@
+{
+  "name": "paneprint",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local terminal and browser previews for CLI sessions",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "paneprint": "dist/cli.js"
+  },
+  "scripts": {
+    "test": "npm run build && node --test test/*.test.js",
+    "check": "tsc --noEmit",
+    "build": "tsc && chmod +x dist/cli.js"
+  },
+  "dependencies": {
+    "@json-render/core": "0.24.0",
+    "beautiful-mermaid": "1.1.3",
+    "htmlparser2": "12.0.0",
+    "marked": "18.4.5",
+    "sanitize-html": "2.19.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/sanitize-html": "2.16.2",
+    "playwright-core": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "paneprint-local",
+  "description": "Paneprint local visual preview tools.",
+  "owner": { "name": "Paneprint contributors" },
+  "plugins": [{
+    "name": "paneprint",
+    "source": "./plugins/paneprint",
+    "description": "Local terminal previews for diagrams, documents and cards."
+  }]
+}

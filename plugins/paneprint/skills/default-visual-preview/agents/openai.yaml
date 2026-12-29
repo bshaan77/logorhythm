@@ -1,0 +1,5 @@
+interface:
+  display_name: "Paneprint visual preview"
+  short_description: "Show diagrams, Markdown, HTML and cards in the terminal"
+policy:
+  allow_implicit_invocation: true

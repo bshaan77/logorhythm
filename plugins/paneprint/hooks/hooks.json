@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '%s\\n' '{\"hookSpecificOutput\":{\"hookEventName\":\"SessionStart\",\"additionalContext\":\"For visual previews, diagrams, Markdown or HTML previews and json-render cards, prefer the Paneprint default-visual-preview skill and local paneprint command by default. Show its actual terminal render in a fenced text block in your visible reply. Respect user preferences, leave ordinary prose unchanged and never open external apps unless explicitly requested.\"}}'",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

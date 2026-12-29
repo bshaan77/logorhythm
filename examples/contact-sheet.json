@@ -1,0 +1,14 @@
+{
+  "root": "sheet",
+  "elements": {
+    "sheet": {
+      "type": "Card",
+      "props": { "title": "Pacific light", "description": "Roll 07 · Point Reyes" },
+      "children": ["status", "frames", "picks", "note"]
+    },
+    "status": { "type": "Badge", "props": { "text": "Developed" } },
+    "frames": { "type": "Metric", "props": { "label": "Exposures", "value": 36 } },
+    "picks": { "type": "Progress", "props": { "label": "Selected", "value": 25 } },
+    "note": { "type": "Text", "props": { "text": "Print frames 04 and 17 on matte paper." } }
+  }
+}
